@@ -1,0 +1,171 @@
+/* @SPEC:MACRO-001 — popup UI 스타일 */
+:root {
+  --color-rec: #d93025;
+  --color-play: #1a73e8;
+  --color-border: #dadce0;
+  --color-text: #202124;
+  --color-muted: #5f6368;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 340px;
+  margin: 0;
+  font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.status-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.status-badge.rec {
+  background: var(--color-rec);
+}
+
+.status-badge.play {
+  background: var(--color-play);
+}
+
+main {
+  padding: 12px;
+}
+
+button {
+  padding: 5px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+button:hover {
+  background: #f1f3f4;
+}
+
+button.primary {
+  background: var(--color-play);
+  border-color: var(--color-play);
+  color: #fff;
+}
+
+button.danger {
+  background: var(--color-rec);
+  border-color: var(--color-rec);
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.notice {
+  margin: 0 0 10px;
+  padding: 8px;
+  border-radius: 4px;
+  background: #e8f0fe;
+  color: var(--color-play);
+}
+
+.notice.error {
+  background: #fce8e6;
+  color: var(--color-rec);
+}
+
+.macro-list,
+.step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.macro-list li,
+.step-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.macro-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.macro-date,
+.step-desc {
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.step-desc {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.name-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.name-form input {
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+}
+
+.empty {
+  padding: 16px 0;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.warning-list {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  font-size: 11px;
+}
