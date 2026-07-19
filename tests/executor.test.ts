@@ -76,6 +76,42 @@ describe('executeStep — keypress', () => {
     await executeStep(step, 500);
     expect(received).toEqual(['keydown:Enter', 'keyup:Enter']);
   });
+
+  it('form 내부 요소에서 keydown이 소비되지 않으면 폼을 제출한다', async () => {
+    document.body.innerHTML = '<form><input id="q" name="q" /></form>';
+    const form = document.querySelector('form')!;
+    let submitted = false;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitted = true;
+    });
+
+    const step: Step = { type: 'keypress', selectors: ['#q'] };
+    await executeStep(step, 500);
+    expect(submitted).toBe(true);
+  });
+
+  it('페이지가 keydown을 preventDefault로 소비하면 폼을 제출하지 않는다', async () => {
+    document.body.innerHTML = '<form><input id="q" name="q" /></form>';
+    const input = document.getElementById('q')!;
+    input.addEventListener('keydown', (e) => e.preventDefault());
+    const form = document.querySelector('form')!;
+    let submitted = false;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitted = true;
+    });
+
+    const step: Step = { type: 'keypress', selectors: ['#q'] };
+    await executeStep(step, 500);
+    expect(submitted).toBe(false);
+  });
+
+  it('form 외부 요소에서는 keydown/keyup만 발생시키고 오류 없이 종료한다', async () => {
+    document.body.innerHTML = '<input id="alone" />';
+    const step: Step = { type: 'keypress', selectors: ['#alone'] };
+    await expect(executeStep(step, 500)).resolves.toEqual({});
+  });
 });
 
 describe('executeStep — 오류 처리', () => {

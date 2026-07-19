@@ -1,9 +1,9 @@
 ---
 id: SPEC-MACRO-001
-version: 0.1.0
-status: planned
+version: 0.1.1
+status: completed
 created: 2026-07-18
-updated: 2026-07-18
+updated: 2026-07-19
 author: redeyepark
 priority: high
 ---
@@ -17,6 +17,7 @@ priority: high
 | 버전  | 날짜       | 변경 내용                                                        | 작성자     |
 | ----- | ---------- | ---------------------------------------------------------------- | ---------- |
 | 0.1.0 | 2026-07-18 | 최초 작성. 사용자 승인: 단일 SPEC, WXT+TypeScript, step 삭제 기능 MVP 포함 | redeyepark |
+| 0.1.1 | 2026-07-19 | 구현 완료 반영. U3 selector 우선순위에 안정 속성(name/aria-label/placeholder) 추가, keypress(Enter) 재생에 폼 제출 fallback 명세 추가 (포털 사이트 재생 실패 대응) | redeyepark |
 
 ## Environment (환경)
 
@@ -32,7 +33,7 @@ priority: high
 - 녹화와 재생은 동일한(또는 동일 구조의) 웹페이지에서 수행된다
 - 녹화 대상 액션은 단일 탭 내에서 발생한다 (새 탭·새 창 이동은 범위 외)
 - 대상 페이지는 일반적인 DOM 기반 웹페이지이다 (cross-origin iframe 내부 요소는 범위 외)
-- Synthetic 이벤트(`isTrusted: false`)를 차단하는 일부 사이트에서는 재생이 동작하지 않을 수 있음을 사용자가 수용한다 (plan.md 리스크 R2 참조)
+- Synthetic 이벤트(`isTrusted: false`)를 차단하는 일부 사이트에서는 재생이 동작하지 않을 수 있음을 사용자가 수용한다 (plan.md 리스크 R2 참조). 단, Enter에 의한 폼 제출은 `requestSubmit()` fallback으로 보완한다
 
 ## Requirements (요구사항)
 
@@ -43,7 +44,7 @@ priority: high
   - step 스키마: `{ type, selectors[], value?, url? }` (type: `click` | `input` | `keypress` | `navigation`)
 - **U2**: 시스템은 항상 Manifest V3 규격을 준수해야 한다 (background는 service worker, remote code 실행 금지).
 - **U3**: 시스템은 항상 각 element 대상 step에 multi-fallback selector 배열을 기록해야 한다.
-  - 우선순위: `id` → `data-*` 속성 → text content 매칭 → CSS path
+  - 우선순위: `id` → `data-*` 속성 → 안정 속성(`name` / `aria-label` / `placeholder`) → text content 매칭 → CSS path
   - 재생 시 배열 순서대로 시도하고, 최초로 매칭에 성공한 selector를 사용한다
 
 ### REQ-E: Event-driven Requirements (이벤트 기반 요구사항)
@@ -91,7 +92,8 @@ priority: high
 
 - **저장 단위**: 매크로 1건 = JSON 객체 1건, `chrome.storage.local` key는 매크로 `id`
 - **selector 생성기**: 순수 함수로 구현하여 단위 테스트 대상으로 한다 (acceptance.md DoD 참조)
-- **재생 실행기**: click은 이벤트 dispatch, input은 value 설정 후 `input`/`change` 이벤트 dispatch, keypress(Enter)는 `keydown`/`keyup` dispatch
+- **재생 실행기**: click은 이벤트 dispatch, input은 value 설정 후 `input`/`change` 이벤트 dispatch, keypress(Enter)는 `keydown`/`keyup` dispatch 후 폼 제출 fallback
+  - synthetic 키 이벤트(`isTrusted: false`)는 브라우저 기본 동작(폼 제출)을 일으키지 않으므로, 페이지가 keydown을 `preventDefault`로 소비하지 않았고 대상이 `<form>` 내부이면 `requestSubmit()`으로 제출을 재현한다
 - **permissions**: `storage`, `tabs`, `scripting`, `activeTab` + `host_permissions: <all_urls>` (navigation 후 녹화 재개용 최소 구성)
 
 ## Traceability (추적성)

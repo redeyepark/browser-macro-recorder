@@ -61,7 +61,12 @@ function performInput(el: Element, step: Step): ExecResult {
   return {};
 }
 
-/** keypress(Enter): keydown/keyup dispatch */
+/**
+ * keypress(Enter): keydown/keyup dispatch 후 폼 제출 fallback.
+ * synthetic 이벤트는 isTrusted=false라 브라우저가 기본 동작(폼 제출)을 수행하지 않으므로,
+ * 페이지가 keydown을 preventDefault로 소비하지 않았고 대상이 form 내부라면
+ * requestSubmit으로 실제 Enter와 같은 제출을 재현한다.
+ */
 function performKeypress(el: Element): void {
   const win = getWindow(el);
   const eventInit: KeyboardEventInit = {
@@ -71,8 +76,17 @@ function performKeypress(el: Element): void {
     bubbles: true,
     cancelable: true,
   };
-  el.dispatchEvent(new win.KeyboardEvent('keydown', eventInit));
+  const notPrevented = el.dispatchEvent(new win.KeyboardEvent('keydown', eventInit));
   el.dispatchEvent(new win.KeyboardEvent('keyup', eventInit));
+  if (!notPrevented) return;
+  const form = el.closest('form');
+  if (form instanceof win.HTMLFormElement) {
+    if (typeof form.requestSubmit === 'function') {
+      form.requestSubmit();
+    } else {
+      form.submit();
+    }
+  }
 }
 
 /**

@@ -44,11 +44,13 @@
 | service worker idle 종료 후 녹화 계속 | 세션 상태가 `chrome.storage.session`에서 복원되어 녹화 유지 | S3 |
 | 매크로 삭제 | 확인 후 `chrome.storage.local`에서 제거 | E6 |
 | multi-fallback selector | 첫 selector 실패 시 다음 순위로 자동 시도 | U3 |
+| 안정 속성 selector | `name`/`aria-label`/`placeholder` 속성으로 매칭 (`data-*` 다음 순위) — id가 없거나 난독화된 포털 페이지 대응 | U3 |
+| Enter 재생 시 폼 제출 | keydown이 `preventDefault`로 소비되지 않고 대상이 form 내부이면 `requestSubmit()`으로 제출 재현. 페이지가 keydown을 소비하면 이중 제출 방지를 위해 미제출 | E4 |
 
 ## 3. Definition of Done
 
 - [ ] 시나리오 1~5 전체 통과 (수동 검증, 검증 절차·결과 기록)
-- [ ] selector 생성기 및 스토리지 모듈 단위 테스트 통과 (Vitest), 전체 code coverage 85% 이상
+- [x] selector 생성기 및 스토리지 모듈 단위 테스트 통과 (Vitest 67건, 2026-07-19), 전체 code coverage 85% 이상 (statements 94%+)
 - [ ] MV3 manifest 검증 통과 (Chrome 확장 로드 시 경고·오류 0건)
 - [ ] 외부 network 요청 0건 (DevTools Network 패널로 확인 — N2)
 - [ ] LSP 품질 게이트 통과: error 0, type error 0, lint error 0

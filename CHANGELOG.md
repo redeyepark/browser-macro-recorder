@@ -5,6 +5,20 @@
 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며,
 버전 관리는 [Semantic Versioning](https://semver.org/lang/ko/)을 준수합니다.
 
+## [0.1.1] - 2026-07-19
+
+포털 사이트(구글·네이버 홈 등)에서 재생이 실패하는 문제 개선.
+
+### Added
+
+- 안정 속성 selector: `name`/`aria-label`/`placeholder` 속성 selector를 `data-*` 다음 순위로 생성 (U3). id가 없거나 난독화된 검색창(`name="query"` 등)의 재매칭 성공률 개선
+- Enter 폼 제출 fallback: 재생 시 keydown이 `preventDefault`로 소비되지 않고 대상이 `<form>` 내부이면 `requestSubmit()`으로 브라우저 기본 동작(폼 제출)을 재현 (E4). synthetic 키 이벤트가 기본 동작을 일으키지 않는 제약 대응
+
+### Quality
+
+- 단위 테스트 61건 → 67건 (신규 6건: 폼 제출 fallback 3건, 안정 속성 selector 3건)
+- TypeScript 타입 오류 0건, WXT 프로덕션 빌드 검증 완료 (22.3 kB)
+
 ## [0.1.0] - 2026-07-19
 
 SPEC-MACRO-001 최초 릴리스. Chrome Manifest V3 기반 브라우저 매크로 녹화/재생 확장.

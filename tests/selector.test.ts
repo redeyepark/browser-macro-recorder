@@ -60,6 +60,34 @@ describe('generateSelectors 우선순위 (U3: id → data-* → text → CSS pat
   });
 });
 
+describe('generateSelectors 안정 속성 (name/aria-label/placeholder)', () => {
+  it('name 속성 selector를 data-* 다음, text 이전 순위로 생성한다', () => {
+    mount('<form><input name="query" data-role="search" /></form>');
+    const el = document.querySelector('input')!;
+    const selectors = generateSelectors(el);
+    expect(selectors).toContain('input[name="query"]');
+    expect(selectors.indexOf('input[data-role="search"]')).toBeLessThan(
+      selectors.indexOf('input[name="query"]'),
+    );
+  });
+
+  it('aria-label과 placeholder 속성 selector를 생성한다', () => {
+    mount('<input aria-label="검색어 입력" placeholder="검색어를 입력해 주세요" />');
+    const el = document.querySelector('input')!;
+    const selectors = generateSelectors(el);
+    expect(selectors).toContain('input[aria-label="검색어 입력"]');
+    expect(selectors).toContain('input[placeholder="검색어를 입력해 주세요"]');
+    expect(document.querySelector(selectors[0]!)).toBe(el);
+  });
+
+  it('값이 없는 안정 속성은 selector로 만들지 않는다', () => {
+    mount('<input name="" />');
+    const el = document.querySelector('input')!;
+    const selectors = generateSelectors(el);
+    expect(selectors.some((s) => s.includes('[name'))).toBe(false);
+  });
+});
+
 describe('generateSelectors 제외 규칙', () => {
   it('input 요소에는 text selector를 생성하지 않는다', () => {
     mount('<input value="abc" />');

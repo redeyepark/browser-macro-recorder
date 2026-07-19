@@ -82,7 +82,7 @@
 | ID  | 리스크                                                       | 영향                          | 대응                                                                                                          |
 | --- | ------------------------------------------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | R1  | Selector 불안정 (동적 class, id 부재)                        | 재생 실패                     | multi-fallback selector 배열 + text content 매칭 (U3). 실패 시 step 번호·사유 명시 보고 (N1)                   |
-| R2  | Synthetic 이벤트 `isTrusted: false` — 일부 사이트가 무시     | 특정 사이트에서 재생 미동작   | MVP는 dispatch 방식 유지, 알려진 제약으로 문서화. `chrome.debugger` 방식은 defer (권한 경고 UX 부적합)         |
+| R2  | Synthetic 이벤트 `isTrusted: false` — 일부 사이트가 무시     | 특정 사이트에서 재생 미동작   | MVP는 dispatch 방식 유지, 알려진 제약으로 문서화. Enter의 폼 제출은 `requestSubmit()` fallback으로 보완 (v0.1.1). `chrome.debugger` 방식은 defer (권한 경고 UX 부적합) |
 | R3  | MV3 service worker idle 종료 (약 30초)                       | 녹화 세션 유실                | 세션 상태를 `chrome.storage.session`에 저장, service worker 재기동 시 복원 (S3)                                |
 | R4  | SPA navigation (history API, unload 없음)                    | navigation step 누락/중복     | `tabs.onUpdated` + content script 생존 여부로 판별, URL 변경만 기록                                            |
 | R5  | 녹화 중 페이지 이동 시 content script 소멸                   | 캡처 이벤트 유실              | 이벤트를 캡처 즉시 service worker로 전송, content script 로컬 버퍼링 금지                                      |

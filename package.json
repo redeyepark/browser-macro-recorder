@@ -2,7 +2,7 @@
   "name": "browser-macro-recorder",
   "description": "브라우저 액션(클릭, 입력, Enter, 페이지 이동)을 녹화하고 재생하는 Chrome 확장 (MV3)",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "scripts": {
     "dev": "wxt",

@@ -1,5 +1,5 @@
 // @SPEC:MACRO-001 U3 — multi-fallback selector 배열 생성 (순수 함수)
-// 우선순위: id → data-* 속성 → text content → CSS path
+// 우선순위: id → data-* 속성 → 안정 속성(name/aria-label/placeholder) → text content → CSS path
 
 /** text content 매칭 selector 접두사. 형식: "text=태그|정규화된 텍스트" */
 export const TEXT_SELECTOR_PREFIX = 'text=';
@@ -37,6 +37,21 @@ function buildDataAttrSelectors(el: Element): string[] {
   for (const attr of Array.from(el.attributes)) {
     if (attr.name.startsWith('data-') && attr.value) {
       selectors.push(`${tag}[${attr.name}="${escapeAttrValue(attr.value)}"]`);
+    }
+  }
+  return selectors;
+}
+
+/** 페이지 구조가 바뀌어도 유지되는 경향이 있는 속성 (검색창의 name="query" 등) */
+const STABLE_ATTRS = ['name', 'aria-label', 'placeholder'] as const;
+
+function buildStableAttrSelectors(el: Element): string[] {
+  const tag = el.tagName.toLowerCase();
+  const selectors: string[] = [];
+  for (const attrName of STABLE_ATTRS) {
+    const value = el.getAttribute(attrName);
+    if (value) {
+      selectors.push(`${tag}[${attrName}="${escapeAttrValue(value)}"]`);
     }
   }
   return selectors;
@@ -82,6 +97,8 @@ export function generateSelectors(el: Element): string[] {
   if (idSelector) selectors.push(idSelector);
 
   selectors.push(...buildDataAttrSelectors(el));
+
+  selectors.push(...buildStableAttrSelectors(el));
 
   const textSelector = buildTextSelector(el);
   if (textSelector) selectors.push(textSelector);
